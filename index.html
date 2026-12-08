@@ -2,6 +2,16 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>敷地レベル勾配・雨水流水シミュレーター</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a84c6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="雨水シミュ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <script>
 /**
  * @license
@@ -1091,4 +1101,17 @@ if(sites.default&&!sites.default.drains){sites.default.drains=DRN.slice();lw()}
 if(!Object.keys(sites).length){sites={default:DEF};lw()}
 load(sites[cur=Object.keys(sites)[0]]?cur:Object.keys(sites)[0]);
 requestAnimationFrame(loop);
-</script></body></html>
+</script><script>
+(function(){
+ var dp=null,btn=null;
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;mk()});
+ window.addEventListener("appinstalled",function(){if(btn)btn.remove();dp=null});
+ function mk(){if(btn||!dp)return;btn=document.createElement("button");btn.textContent="📥 アプリとして登録";
+  btn.style.cssText="position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;padding:9px 16px;border-radius:999px;border:0;background:#0a84c6;color:#fff;font:600 13px sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer";
+  btn.onclick=function(){dp.prompt();dp.userChoice.then(function(){dp=null;btn.remove();btn=null})};
+  document.body.appendChild(btn)}
+ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.warn("SW登録失敗",e)})})}
+})();
+</script>
+</body></html>

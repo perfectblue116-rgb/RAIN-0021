@@ -1,0 +1,19 @@
+{
+  "id": "./index.html",
+  "name": "敷地レベル勾配・雨水流水シミュレーター",
+  "short_name": "雨水シミュ",
+  "description": "敷地レベル・勾配・雨水の流れを3Dで確認するシミュレーター(オフライン対応)",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10161d",
+  "theme_color": "#0a84c6",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

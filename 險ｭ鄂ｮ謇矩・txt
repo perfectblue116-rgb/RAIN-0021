@@ -1,0 +1,9 @@
+【雨水シミュレーター PWA 設置手順】
+1. このフォルダの中身を「すべて同じフォルダ」にHTTPS公開できる場所へアップロード
+   (Firebase Hosting / EdgeOne Pages / GitHub Pages など。サブフォルダでも可)
+2. PCのChrome/Edgeで index.html のURLを開く
+   → アドレスバー右端の「インストール」アイコン、または画面下の「アプリとして登録」ボタン
+3. 一度開けばオフラインでも起動します
+
+※ file:// (ダブルクリックで開く) ではアプリ登録できません。必ずURL(https)で開いてください。
+※ index.html を更新したら sw.js の VERSION (rainsim-v1) を rainsim-v2 のように変えて再アップロード。
